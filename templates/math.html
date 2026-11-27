@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ nome }} · Resultado{% endblock %}
+{% block content %}
+<section class="card narrow center">
+  <h2>{{ nome }}</h2>
+  <p class="expr">{{ a }} {{ simbolo }} {{ b }}</p>
+  {% if erro %}
+    <p class="warn">{{ erro }}</p>
+  {% else %}
+    <p class="result">= {{ resultado }}</p>
+  {% endif %}
+  <a class="btn" href="{{ url_for('index') }}">Novo cálculo</a>
+</section>
+{% endblock %}

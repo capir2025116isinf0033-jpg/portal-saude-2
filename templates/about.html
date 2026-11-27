@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Sobre · Portal Saúde &amp; Bem-Estar{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Nossa missão</h2>
+  <p>Oferecer ferramentas simples e confiáveis para que qualquer pessoa acompanhe sua saúde, entenda seus indicadores e adote hábitos mais saudáveis.</p>
+</section>
+<section class="card">
+  <h2>Equipe</h2>
+  <div class="team">
+    {% for nome in equipe %}
+    <div class="member">
+      <div class="avatar">{{ nome.split()[0][0] }}{{ nome.split()[-1][0] }}</div>
+      <strong>{{ nome }}</strong>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+<section class="card">
+  <h2>Recursos</h2>
+  <div class="features">
+    {% for icone, titulo, desc in recursos %}
+    <div class="feature"><span class="icon">{{ icone }}</span><h3>{{ titulo }}</h3><p>{{ desc }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

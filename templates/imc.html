@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Calculadora de IMC · Portal Saúde &amp; Bem-Estar{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Seu IMC
+    <span class="tip" data-tip="IMC = peso (kg) ÷ altura² (m). Faixas: abaixo de 18,5 Magreza; 18,5–24,9 Normal; 25–29,9 Sobrepeso; 30 ou mais Obesidade.">?</span>
+  </h2>
+  <p class="result">{{ imc }} <span class="badge {{ cor }}">{{ classe }}</span></p>
+  <p>Peso informado: <strong>{{ peso }} kg</strong> · Altura: <strong>{{ altura }} m</strong></p>
+  <div class="ruler"><span class="seg azul"></span><span class="seg verde"></span><span class="seg amarelo"></span><span class="seg vermelho"></span>
+    <i class="marker" style="left: {{ marcador }}%"></i></div>
+  <div class="ruler-labels"><span>Magreza</span><span>Normal</span><span>Sobrepeso</span><span>Obesidade</span></div>
+  <p>Peso ideal para sua altura: <strong>{{ peso_min }} a {{ peso_max }} kg</strong>
+    <span class="tip" data-tip="Faixa de peso que resulta em IMC entre 18,5 e 24,9: peso = IMC × altura².">?</span></p>
+  <p>💡 {{ recomendacao }}</p>
+</section>
+
+<section class="card">
+  <h2>Gordura corporal
+    <span class="tip" data-tip="Fórmula de Deurenberg: %G = 1,20 × IMC + 0,23 × idade − 10,8 × sexo − 5,4 (sexo: 1 homem, 0 mulher). É apenas uma estimativa.">?</span></h2>
+  {% if gordura is not none %}
+    <p class="result">{{ gordura }}% <span class="badge neutro">{{ classe_gordura }}</span></p>
+    <p>Classificação para {{ 'homens' if sexo == 'm' else 'mulheres' }}: Essencial, Atlético, Fitness, Aceitável ou Obesidade.</p>
+    <p>💡 {% if classe_gordura == 'Obesidade' %}Procure orientação profissional para reduzir o percentual de gordura com segurança.
+       {% elif classe_gordura == 'Essencial' %}Nível muito baixo: evite restrições severas e consulte um profissional.
+       {% else %}Bom resultado! Mantenha treinos regulares e alimentação equilibrada.{% endif %}</p>
+  {% else %}
+    <p>Informe a idade e o sexo no formulário abaixo para estimar o percentual de gordura.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Novo cálculo</h2>
+  <form method="post" action="{{ url_for('imc_form') }}" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="peso" type="number" step="any" min="1" placeholder="Peso (kg)" required>
+    <input name="altura" type="number" step="any" min="0.5" placeholder="Altura (m)" required>
+    <input name="idade" type="number" min="1" placeholder="Idade" value="{{ idade }}">
+    <select name="sexo"><option value="m" {{ 'selected' if sexo == 'm' }}>Masculino</option><option value="f" {{ 'selected' if sexo == 'f' }}>Feminino</option></select>
+    <button class="btn" type="submit">Calcular</button>
+  </form>
+</section>
+{% endblock %}

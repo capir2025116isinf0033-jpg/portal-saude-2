@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Admin · Portal Saúde &amp; Bem-Estar{% endblock %}
+{% block content %}
+<div class="stats-grid">
+  {% for nome, valor in stats.items() %}<div class="stat"><strong>{{ valor }}</strong><small>{{ nome }}</small></div>{% endfor %}
+</div>
+<section class="card">
+  <h2>Painel Administrativo - Gestão de Usuários</h2>
+  <div class="toolbar">
+    <input id="busca" type="search" placeholder="🔍 Buscar usuário...">
+    <a class="btn" href="{{ url_for('admin_novo') }}">+ Novo Usuário</a>
+  </div>
+  <div class="table-wrap">
+    <table class="users" id="tabela">
+      <thead><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Função</th><th>Status</th><th>Cadastro</th><th>Ações</th></tr></thead>
+      <tbody>
+      {% for u in usuarios %}
+      <tr class="{{ 'off' if u.excluido }}">
+        <td>{{ u.id }}</td><td>{{ u.nome }}</td><td>{{ u.email }}</td>
+        <td><span class="badge {{ 'verde' if u.funcao == 'admin' else 'cinza' }}">{{ u.funcao|capitalize }}</span></td>
+        <td>{{ 'Excluído' if u.excluido else 'Ativo' }}</td>
+        <td>{{ u.data_cadastro }}</td>
+        <td class="acoes">
+          <a class="icon-btn" title="Editar" href="{{ url_for('admin_editar', uid=u.id) }}">✏️</a>
+          {% if u.excluido %}
+          <form method="post" action="{{ url_for('admin_reativar', uid=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon-btn" title="Reativar">↩️</button></form>
+          {% else %}
+          <form method="post" action="{{ url_for('admin_excluir', uid=u.id) }}" data-confirm="Excluir {{ u.nome }}?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon-btn" title="Excluir">🗑</button></form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='auth.js') }}"></script>{% endblock %}

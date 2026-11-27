@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Editar · Portal Saúde &amp; Bem-Estar{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>Atualizar Dados do Usuário</h2>
+  <form method="post" enctype="multipart/form-data" data-confirmar
+        action="{{ url_for('admin_editar', uid=alvo.id) if admin else url_for('editar_usuario') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" required minlength="2" value="{{ valores.nome }}">
+    <label for="email">Usuário / E-mail</label>
+    <input id="email" name="email" type="email" required value="{{ valores.email }}">
+    <label for="senha">Nova Senha (deixe em branco para manter)</label>
+    <div class="pw">
+      <input id="senha" name="senha" type="password" minlength="6" autocomplete="new-password">
+      <button type="button" class="eye" aria-label="Mostrar ou ocultar senha">👁</button>
+    </div>
+    <p id="caps" class="caps-alert" hidden>⚠️ <strong>Atenção:</strong> Caps Lock ativado</p>
+    <label for="confirmar">Confirmar nova senha</label>
+    <input id="confirmar" name="confirmar" type="password" autocomplete="new-password">
+    {% if admin %}
+    <label for="funcao">Função</label>
+    <select id="funcao" name="funcao">
+      <option value="comum" {{ 'selected' if valores.funcao == 'comum' }}>Comum</option>
+      <option value="admin" {{ 'selected' if valores.funcao == 'admin' }}>Admin</option>
+    </select>
+    {% endif %}
+    <label for="foto">Nova foto de perfil (opcional, até 2 MB)</label>
+    <input id="foto" name="foto" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+    <details><summary>Dados de saúde (opcional)</summary>
+      <label for="idade">Idade</label><input id="idade" name="idade" type="number" min="1" value="{{ valores.idade }}">
+      <label for="peso">Peso (kg)</label><input id="peso" name="peso" type="number" step="any" min="1" value="{{ valores.peso }}">
+      <label for="altura">Altura (m)</label><input id="altura" name="altura" type="number" step="any" min="0.5" value="{{ valores.altura }}">
+      <label for="sexo">Sexo</label>
+      <select id="sexo" name="sexo"><option value="">—</option>
+        <option value="m" {{ 'selected' if valores.sexo == 'm' }}>Masculino</option>
+        <option value="f" {{ 'selected' if valores.sexo == 'f' }}>Feminino</option></select>
+    </details>
+    <small>Cadastrado em {{ alvo.data_cadastro }} (não editável)</small>
+    <div class="btn-row"><button class="btn" type="submit">Salvar Alterações</button></div>
+  </form>
+  {% if not admin %}
+  <form method="post" action="{{ url_for('excluir_conta') }}" data-confirm="Tem certeza que deseja excluir sua conta? Você não poderá mais entrar."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn danger" type="submit">Excluir Conta</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='auth.js') }}"></script>{% endblock %}

@@ -1,1 +1,8 @@
+venv/
+.env
 __pycache__/
+*.pyc
+.DS_Store
+data/database.json
+static/uploads/*
+!static/uploads/.gitkeep

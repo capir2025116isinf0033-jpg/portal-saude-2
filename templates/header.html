@@ -1,0 +1,14 @@
+<header class="navbar">
+  <a class="brand" href="{{ url_for('index') }}">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" width="28" height="28">
+    Portal Saúde &amp; Bem-Estar
+  </a>
+  <nav>
+    <a href="{{ url_for('index') }}">Início</a>
+    <a href="{{ url_for('about') }}">Sobre</a>
+    {% if not g.user %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+    <a href="{{ url_for('profile') }}">Perfil{% if not g.user %} 🔒{% endif %}</a>
+    {% if g.user and g.user.funcao == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}
+    {% if g.user %}<form method="post" action="{{ url_for('logout') }}" class="logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Sair</button></form>{% endif %}
+  </nav>
+</header>

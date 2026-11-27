@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Perfil · Portal Saúde &amp; Bem-Estar{% endblock %}
+{% block content %}
+<section class="card">
+  <span class="badge {{ 'verde' if u.funcao == 'admin' else 'neutro' }} right">Função: {{ u.funcao|capitalize }}</span>
+  <div class="profile">
+    <img class="photo" src="{{ u.foto_perfil|foto_url }}" alt="Foto de perfil">
+    <div><h2>{{ u.nome }}</h2><p>{{ u.email }}</p><small>Membro desde {{ u.data_cadastro }}</small></div>
+  </div>
+  {% if u.idade or u.peso or u.altura %}
+  <div class="stats top-gap">
+    {% if u.idade %}<div><small>Idade</small><strong>{{ u.idade }} anos</strong></div>{% endif %}
+    {% if u.peso %}<div><small>Peso</small><strong>{{ u.peso }} kg</strong></div>{% endif %}
+    {% if u.altura %}<div><small>Altura</small><strong>{{ u.altura }} m</strong></div>{% endif %}
+  </div>
+  {% endif %}
+</section>
+<section class="card">
+  <h2>Minhas Metas</h2>
+  <ul class="goals">{% for m in metas %}<li>✔ {{ m }}</li>{% endfor %}</ul>
+  <div class="btn-row">
+    <a class="btn" href="{{ url_for('editar_usuario') }}">Editar Perfil</a>
+    {% if u.peso and u.altura %}
+    <a class="btn outline" href="{{ url_for('imc', peso=u.peso, altura=u.altura, idade=u.idade, sexo=u.sexo) }}">Calcular meu IMC</a>
+    {% else %}
+    <a class="btn outline" href="{{ url_for('index') }}">Calcular meu IMC</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

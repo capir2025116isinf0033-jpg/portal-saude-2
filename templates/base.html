@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Portal Saúde &amp; Bem-Estar{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% include 'header.html' %}
+  <main class="container">
+    {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, msg in msgs %}
+    <div class="flash {{ cat }}">{{ msg }}</div>
+    {% endfor %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">© 2026 Portal Saúde &amp; Bem-Estar · Projeto Flask</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
